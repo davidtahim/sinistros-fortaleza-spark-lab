@@ -1,0 +1,19 @@
+services:
+  spark-jupyter:
+    image: jupyter/pyspark-notebook:spark-3.5.0
+    container_name: sinistros-spark-jupyter
+    ports:
+      - "8888:8888"
+      - "4040:4040"
+    environment:
+      - JUPYTER_ENABLE_LAB=yes
+      - CHOWN_HOME=yes
+      - CHOWN_HOME_OPTS=-R
+    volumes:
+      - ./:/home/jovyan/work
+    working_dir: /home/jovyan/work
+    command: >
+      bash -lc "
+      pip install -r requirements.txt &&
+      start-notebook.sh --NotebookApp.token='' --NotebookApp.password=''
+      "

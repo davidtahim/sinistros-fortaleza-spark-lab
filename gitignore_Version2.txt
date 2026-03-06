@@ -1,0 +1,10 @@
+data/bronze/**
+data/silver/**
+data/gold/**
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.venv/
+.env
+.DS_Store
+Thumbs.db
